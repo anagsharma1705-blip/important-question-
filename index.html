@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Important Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glow-box">
+
+    <!-- Question 1 -->
+    <div id="q1">
+        <h1>Will you go on a date with me? 💫</h1>
+        <button class="btn" onclick="goToQ2()">Yes</button>
+        <button class="btn no-btn" onmouseover="moveButton(this)">No</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div id="q2" style="display:none;">
+        <h1>Where should we go on our date? ✨</h1>
+        <button class="btn" onclick="chosenPlace()">Romantic Dinner 🍽️</button>
+        <button class="btn" onclick="chosenPlace()">Beach Walk 🌊</button>
+        <button class="btn" onclick="chosenPlace()">Movie Night 🎬</button>
+    </div>
+
+    <!-- Suspense Screen -->
+    <div id="suspense" style="display:none;">
+        <h1 id="suspenseText">Hmmmm...</h1>
+    </div>
+
+    <!-- Question 3 -->
+    <div id="q3" style="display:none;">
+        <h1>One last thing...</h1>
+        <h1>Do you love me? ❤️</h1>
+        <button class="btn" onclick="loveYes()">Yes</button>
+        <button class="btn" onclick="showCryingCat()">No</button>
+
+        <img id="cryingCat"
+             src="{{ url_for('static', filename='crying-cat.gif') }}"
+             width="250"
+             style="display:none; margin-top:20px;">
+    </div>
+
+</div>
+
+<script>
+
+function goToQ2() {
+    document.getElementById("q1").style.display = "none";
+    document.getElementById("q2").style.display = "block";
+    heartShower();
+}
+
+function chosenPlace() {
+    document.getElementById("q2").style.display = "none";
+    showSuspense();
+}
+
+function showSuspense() {
+
+    let suspense = document.getElementById("suspense");
+    suspense.style.display = "block";
+
+    let text = document.getElementById("suspenseText");
+    text.innerHTML = "But wait...";
+    
+    setTimeout(() => {
+        text.innerHTML = "There’s something important...";
+    }, 1200);
+
+    setTimeout(() => {
+        text.innerHTML = "I need to know...";
+    }, 2400);
+
+    setTimeout(() => {
+        suspense.style.display = "none";
+        document.getElementById("q3").style.display = "block";
+    }, 3800);
+}
+
+function loveYes() {
+    heartShower();
+    setTimeout(() => {
+        restartFlow();
+    }, 2000);
+}
+
+function showCryingCat() {
+    let cat = document.getElementById("cryingCat");
+    cat.style.display = "block";
+
+    setTimeout(() => {
+        cat.style.display = "none";
+        restartFlow();
+    }, 2000);
+}
+
+function restartFlow() {
+    setTimeout(() => {
+        document.getElementById("q3").style.display = "none";
+        document.getElementById("q2").style.display = "none";
+        document.getElementById("q1").style.display = "block";
+    }, 1000);
+}
+
+function moveButton(button) {
+    button.style.position = "absolute";
+    button.style.top = Math.random() * 300 + "px";
+    button.style.left = Math.random() * 300 + "px";
+}
+
+function heartShower() {
+    for (let i = 0; i < 60; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = ["💖","💘","💕","❤️","💝"][Math.floor(Math.random()*5)];
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+}
+
+</script>
+
+</body>
+</html>

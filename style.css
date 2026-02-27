@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a1a2e, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+}
+
+.glow-box {
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 20px #ff4da6,
+                0 0 40px #ff4da6,
+                0 0 60px #ff4da6;
+    animation: pulse 2s infinite alternate;
+}
+
+h1 {
+    font-weight: 400;
+}
+
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    background: #ff4da6;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #fff;
+}
+
+.danger {
+    background: #444;
+}
+
+@keyframes pulse {
+    from { box-shadow: 0 0 20px #ff4da6; }
+    to { box-shadow: 0 0 50px #ff99cc; }
+}
+body {
+    background: radial-gradient(circle at top, #1a1a2e, #0f3460);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.glow-box {
+    margin-top: 150px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #ff4da6;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px #ff4da6;
+    }
+    to {
+        box-shadow: 0 0 60px #ff99cc;
+    }
+}
+
+.btn {
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4da6;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    background: #ff99cc;
+}
+
+.heart {
+    position: fixed;
+    top: -10vh;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) translateX(0px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: 
+            translateY(110vh) 
+            translateX(var(--drift)) 
+            rotate(var(--rotate));
+        opacity: 0;
+    }
+}
+#
